@@ -1,0 +1,6 @@
+{
+  "name": "Demo Plumbing Company",
+  "description": "Trusted residential plumbing, drain clearing, water heater, and sewer services with upfront flat-rate pricing and guaranteed workmanship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

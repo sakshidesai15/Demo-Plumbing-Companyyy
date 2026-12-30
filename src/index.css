@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/* Centralized Design System extracted from reference website */
+:root {
+  /* Brand Colors */
+  --color-navy-deep: #06294f;
+  --color-navy-primary: #133166;
+  --color-navy-call: #123066;
+  --color-royal-blue: #0e407d;
+  --color-royal-blue-hover: #093266;
+  --color-royal-blue-border: #023471;
+  --color-teal: #008ca0;
+  --color-teal-dark: #037e8c;
+  --color-teal-hover: #1baac0;
+  --color-sky: #2b7bb9;
+
+  /* Neutrals & Surfaces */
+  --color-white: #ffffff;
+  --color-ice: #f1f6ff;
+  --color-ice-hover: #e3eeff;
+  --color-ice-border: #e5eaf3;
+  --color-surface-muted: #f2f3f5;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  /* Typography Colors */
+  --color-heading-dark: #0a0a0a;
+  --color-text-dark: #112337;
+  --color-text-body: #333333;
+  --color-text-secondary: #1f2937;
+  --color-text-muted: #585e6a;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #dce6f5;
+
+  /* Overlays */
+  --overlay-hero: linear-gradient(
+    89deg,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(6, 41, 79, 0.62) 45%,
+    rgba(51, 51, 51, 0.14) 100%
+  );
+  --overlay-guarantees: linear-gradient(85deg, #133166 59%, #0e407d 100%);
+  --overlay-service-areas: rgba(14, 63, 124, 0.86);
+  --overlay-footer: rgba(19, 50, 103, 0.94);
+  --overlay-cta-wash: rgba(255, 255, 255, 0.79);
+
+  /* Exact oceanic teal-navy gradients extracted from reference PNG palettes */
+  --bg-ocean-protect:
+    radial-gradient(ellipse 70% 80% at 88% 18%, rgba(22, 124, 154, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 75% at 10% 82%, rgba(19, 71, 116, 0.92) 0%, transparent 65%),
+    linear-gradient(155deg, #167c9a 0%, #145f85 45%, #134774 100%);
+  --bg-ocean-faq:
+    radial-gradient(ellipse 75% 70% at 14% 12%, rgba(22, 133, 161, 0.55) 0%, transparent 65%),
+    linear-gradient(165deg, #157796 0%, #145e85 48%, #12396a 100%);
+  --bg-ocean-offers:
+    radial-gradient(ellipse 70% 65% at 80% 10%, rgba(24, 125, 156, 0.52) 0%, transparent 65%),
+    linear-gradient(180deg, #166f91 0%, #14557e 52%, #134471 100%);
+
+  /* Fonts */
+  --font-display: 'Raleway', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --container-content: 1320px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --fcta-height: 56px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-text-body);
+    background-color: var(--color-white);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    background-color: var(--color-white);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 3.6vw, 3.125rem); /* 34px–50px */
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.8vw, 2.375rem); /* 28px–38px */
+    font-weight: 800;
+    line-height: 1.28;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem); /* 20px–26px */
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.section-kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+.btn-teal {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: background-color 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.btn-teal:hover {
+  background-color: var(--color-teal-hover);
+}
+
+.btn-navy {
+  background-color: var(--color-royal-blue);
+  border: 1px solid var(--color-royal-blue-border);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-navy:hover {
+  background-color: var(--color-royal-blue-hover);
+}
+
+.btn-service-link {
+  background-color: var(--color-ice);
+  border: 1px solid var(--color-ice-border);
+  color: var(--color-navy-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: var(--radius-sm);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn-service-link:hover {
+  background-color: var(--color-royal-blue);
+  border-color: var(--color-royal-blue-border);
+  color: var(--color-white);
+}
+
+.bg-swoosh-subtle {
+  background:
+    radial-gradient(ellipse 65% 85% at 10% 15%, rgba(241, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0) 65%),
+    radial-gradient(ellipse 55% 70% at 95% 85%, rgba(0, 140, 160, 0.06) 0%, rgba(255, 255, 255, 0) 65%),
+    var(--color-white);
+}
+
+.bg-blue-wave-panel {
+  background:
+    radial-gradient(ellipse 80% 70% at 15% 20%, rgba(43, 123, 185, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 80% at 88% 82%, rgba(0, 140, 160, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #0a3466 0%, #06294f 52%, #0d3b72 100%);
+}
+
+.bg-blue-tint-section {
+  background:
+    radial-gradient(ellipse 75% 60% at 0% 0%, rgba(43, 123, 185, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 65% at 100% 100%, rgba(0, 140, 160, 0.07) 0%, transparent 60%),
+    var(--color-ice);
+}
+
+.bg-offers-pattern {
+  background:
+    linear-gradient(180deg, rgba(241, 246, 255, 0.72) 0%, #ffffff 55%, rgba(241, 246, 255, 0.55) 100%);
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: var(--fcta-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
